@@ -56,13 +56,32 @@ npm run dev
 npm run build
 ```
 
-## Deployment
+## CI/CD Pipeline
+
+Automated with GitHub Actions:
+
+- **CI** (`ci.yml`): Runs on push/PR to main/develop - npm ci, npm run build, verifies dist/.
+- **CD** (`firebase-hosting-merge.yml`): On merge to main - deploys dist/ to Firebase Hosting.
+
+View status: https://github.com/Sourabh-sk1/Cloud-Docs---Document-Collaboration-Platform/actions
+
+**Setup Firebase secrets:**
+1. Firebase Console > Project Settings > Service Accounts > Generate new private key (JSON).
+2. Encode JSON: `base64 -i service-account.json`.
+3. GitHub Repo > Settings > Secrets > Add `FIREBASE_SERVICE_ACCOUNT_CLOUD_DOCS_COLLABORATION`.
+4. Update workflow `projectId` to your Firebase project ID.
+
+## Local Deployment
 
 Deploy to Firebase Hosting:
 
 ```bash
+npm install -g firebase-tools
+firebase login:ci  # Generate token
+firebase use your-project-id
 firebase deploy
 ```
+
 
 ## Project Structure
 
